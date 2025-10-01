@@ -1,0 +1,226 @@
+/* 1. Estilos para el contenedor principal */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 2. Estilos para la sección del banner */
+.dashboard-banner {
+    background-image: url("https://i.pinimg.com/1200x/42/c2/c5/42c2c58cde0a82497ccb50522349782d.jpg");
+    background-size: cover;
+    background-position: center;
+    
+    height: 450px; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); 
+    border-radius: 12px;
+    position: relative;
+    
+    margin-bottom: 3rem;
+}
+
+/* Pseudo-elemento para el oscurecimiento de la imagen (Overlay) */
+.dashboard-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+}
+
+.banner-title {
+    font-size: 5rem;
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: 5px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+    z-index: 1;
+}
+
+/* 3. ESTRUCTURA DE COLUMNAS (Historia + Carrusel) */
+.content-columns {
+    display: flex; /* Habilita el diseño de filas */
+    gap: 30px; /* Espacio entre las columnas */
+    margin-top: 3rem; /* Espacio debajo del banner */
+}
+
+/* Estilos de la Columna Izquierda (Historia) */
+.presentation-section {
+    /* Ocupa 60% del espacio */
+    flex: 3; 
+    
+    /* Estilos mejorados para la Historia */
+    padding: 3rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    line-height: 1.8;
+    color: #333333;
+}
+
+/* Asegurar que el título de la historia se vea bien */
+.section-title {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #1abc9c;
+    display: inline-block;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* Estilos para los párrafos de la historia */
+.presentation-section p {
+    font-size: 1.1rem;
+    text-align: justify;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilo especial para el nombre de la tienda en el párrafo */
+.presentation-section p strong {
+    color: #1abc9c;
+    font-weight: bold;
+}
+
+/* Estilos de la Columna Derecha (Carrusel) */
+.carousel-column {
+    /* Ocupa 40% del espacio */
+    flex: 2; 
+    padding: 2rem 0;
+}
+
+
+/* ======================================= */
+/* 4. Estilos para el Carrusel */
+/* ======================================= */
+
+.section-title-small {
+    font-size: 1.5rem;
+    color: #333333;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Contenedor principal del carrusel */
+.custom-carousel {
+    position: relative;
+    overflow: hidden; 
+    border-radius: 8px;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* El riel que contiene todas las diapositivas */
+.carousel-inner {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Cada diapositiva del carrusel */
+.carousel-item-custom {
+    min-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    height: 350px; /* Altura del "cuadrito" */
+    cursor: pointer;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Estilos de la leyenda (caption) */
+.carousel-caption-custom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 10px 15px;
+    color: #fff;
+}
+
+.carousel-caption-custom h3 {
+    color: #1abc9c;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.carousel-caption-custom p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Flechas de navegación (controles) */
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-control:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-control.prev {
+    left: 10px;
+}
+
+.carousel-control.next {
+    right: 10px;
+}
+
+/* Indicadores (puntos de navegación) */
+.carousel-indicators {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+}
+
+.indicator-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.indicator-dot.active {
+    background-color: #1abc9c;
+    transform: scale(1.2);
+}

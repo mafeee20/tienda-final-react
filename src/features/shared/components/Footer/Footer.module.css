@@ -1,0 +1,164 @@
+/* -------------------------------------------
+   1. Contenedor Principal
+   (Mantenemos los mismos estilos de color oscuro y acento verde)
+------------------------------------------- */
+
+.footer {
+    background-color: #2c3e50; 
+    color: #ecf0f1; 
+    padding: 40px 20px 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    border-top: 5px solid #1abc9c; 
+}
+
+.footerContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around; /* Distribuir el espacio entre las 2 columnas */
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+/* -------------------------------------------
+   2. Secciones Individuales
+------------------------------------------- */
+
+.footerSection {
+    flex: 1; /* Ambas columnas toman el mismo espacio */
+    min-width: 250px; 
+}
+
+.sectionTitle {
+    font-size: 1.25rem;
+    color: #1abc9c; 
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Lista de Enlaces */
+.linkList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.linkList li {
+    margin-bottom: 10px;
+}
+
+.footerLink {
+    color: #bdc3c7; 
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.footerLink:hover {
+    color: #1abc9c; 
+    text-decoration: underline;
+}
+
+/* -------------------------------------------
+   3. Sección de Redes Sociales y Newsletter
+------------------------------------------- */
+
+.socialIcons {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+.socialLink {
+    color: #ecf0f1; 
+    transition: color 0.2s, transform 0.2s;
+}
+
+.socialLink:hover {
+    color: #1abc9c;
+    transform: translateY(-2px); 
+}
+
+/* Newsletter */
+.newsletterPrompt {
+    font-size: 0.9rem;
+    color: #bdc3c7;
+    margin-bottom: 10px;
+}
+
+.newsletterForm {
+    display: flex;
+}
+
+.newsletterInput {
+    padding: 10px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    width: 70%;
+    font-size: 1rem;
+    outline: none;
+    color: #333;
+}
+
+.newsletterButton {
+    padding: 10px 15px;
+    background-color: #1abc9c;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.newsletterButton:hover {
+    background-color: #16a085;
+}
+
+/* -------------------------------------------
+   4. Franja de Derechos de Autor
+------------------------------------------- */
+
+.footerBottom {
+    border-top: 1px solid #34495e; 
+    padding: 15px 0;
+    text-align: center;
+}
+
+.copyright {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #95a5a6;
+}
+
+/* -------------------------------------------
+   5. Responsividad
+------------------------------------------- */
+
+@media (max-width: 768px) {
+    .footerContent {
+        flex-direction: column; /* Apilamos las columnas en móviles */
+        align-items: center;
+        text-align: center;
+    }
+
+    .footerSection {
+        min-width: 100%;
+        margin-bottom: 25px;
+    }
+    
+    .linkList {
+        text-align: center;
+    }
+
+    .socialIcons {
+        justify-content: center; /* Centra los íconos */
+    }
+    
+    .newsletterForm {
+        justify-content: center;
+    }
+}

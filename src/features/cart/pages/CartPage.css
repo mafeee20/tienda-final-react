@@ -1,0 +1,239 @@
+/* 1. Estilos Base y Contenedor Principal */
+
+.cart-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 20px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+}
+
+.cart-title {
+    font-size: 2.8rem;
+    color: #2c3e50; /* Gris oscuro para el título */
+    text-align: left;
+    margin-bottom: 2.5rem;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #1abc9c; /* Línea de acento */
+    font-weight: 700;
+}
+
+/* 2. Estructura de Contenido (Flex/Grid) */
+
+.cart-content {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.cart-items-list {
+    flex: 3; /* Columna más grande para productos */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-summary {
+    flex: 1; /* Columna más pequeña para el resumen */
+    background-color: #f7f7f7; /* Fondo ligeramente gris */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 25px;
+    height: fit-content;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+/* 3. Estilos de Ítems Individuales (Tarjetas) */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.cart-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 20px;
+}
+
+.item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-size: 1.2rem;
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.item-price {
+    font-size: 1rem;
+    color: #999;
+    margin: 0;
+}
+
+.remove-btn {
+    color: #e74c3c; /* Rojo para eliminar */
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 5px 0;
+    margin-top: 10px;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.remove-btn:hover {
+    color: #c0392b;
+}
+
+/* Control de Cantidad */
+.item-quantity-control {
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+    min-width: 100px;
+}
+
+.item-quantity-control button {
+    background-color: #fff;
+    color: #2c3e50;
+    border: 1px solid #ccc;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.item-quantity-control button:hover:not(:disabled) {
+    background-color: #f0f0f0;
+    border-color: #999;
+}
+
+.item-quantity-control button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.item-quantity {
+    margin: 0 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.item-subtotal {
+    font-weight: 700;
+    color: #1abc9c;
+    min-width: 120px; /* Asegura alineación */
+    text-align: right;
+    font-size: 1.2rem;
+}
+
+
+/* -------------------------------------------
+   4. Estilos de Resumen de Compra
+------------------------------------------- */
+
+.cart-summary h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+.summary-line span:last-child {
+    font-weight: 600;
+}
+
+.total-line {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    border-top: 2px solid #1abc9c;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.total-line strong {
+    color: #1abc9c;
+}
+
+.free-shipping {
+    color: #27ae60 !important; /* Verde brillante para GRATIS */
+    font-weight: bold;
+}
+
+.checkout-btn {
+    background-color: #1abc9c; /* Color de acento */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.checkout-btn:hover {
+    background-color: #16a085;
+    transform: translateY(-1px);
+}
+
+/* -------------------------------------------
+   5. Estilos de Carrito Vacío
+------------------------------------------- */
+
+.empty-cart {
+    text-align: center;
+    padding: 80px 50px;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    margin-top: 50px;
+    background-color: #fcfcfc;
+}
+
+.empty-cart h1 {
+    color: #e74c3c;
+    font-size: 2.5rem;
+}
+
+.continue-shopping-btn {
+    background-color: #f39c12; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+}
